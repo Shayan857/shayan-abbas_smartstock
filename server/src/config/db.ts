@@ -5,18 +5,17 @@
 
 import { Pool } from "pg";
 
-if (!process.env.PGDATABASE) {
+if (!process.env.DATABASE_URL) {
   throw new Error(
-    "PGDATABASE is not set. Did you create server/.env from server/.env.example?"
+    "DATABASE_URL is not set."
   );
 }
 
 export const pool = new Pool({
-  host: process.env.PGHOST ?? "localhost",
-  port: Number(process.env.PGPORT ?? 5432),
-  user: process.env.PGUSER,
-  password: process.env.PGPASSWORD,
-  database: process.env.PGDATABASE,
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: true,
+  },
   max: 10,
   connectionTimeoutMillis: 5000,
   idleTimeoutMillis: 30000,
